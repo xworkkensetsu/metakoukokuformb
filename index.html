@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1436825685273577');
+fbq('track', 'PageView');
+</script>
+<noscript>
+  <img height="1" width="1" style="display:none"
+       src="https://www.facebook.com/tr?id=1436825685273577&ev=PageView&noscript=1"
+       alt="">
+</noscript>
+<!-- End Meta Pixel Code -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>クロスワーク｜現場職向け転職サービス</title>
+<!-- Bパターン：ステップ形式フォーム（送信先・項目名・ピクセルは pixel.html と同一） -->
+
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #0877f9;
+  --blue-dark: #0054b8;
+  --blue-soft: #eef7ff;
+  --text: #17324d;
+  --subtext: #536b82;
+  --line: #c9d8e8;
+  --orange: #f08c00;
+  --orange-dark: #b86b00;
+  --danger: #dc2626;
+}
+*, *:before, *:after {
+  box-sizing: border-box;
+  font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif !important;
+}
+body { margin: 0; color: var(--text); background: #edf7ff; }
+
+.lp-shell {
+  width: calc(100% - 24px);
+  max-width: 560px;
+  margin: 16px auto 28px;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(0, 82, 204, .12);
+}
+.brand-bar { display: flex; align-items: center; height: 48px; padding: 7px 18px; background: #fff; }
+.brand-logo-svg { display: block; width: 142px; height: auto; fill: #0052cc; }
+.hero-image { display: block; width: 100%; height: auto; }
+
+.lead {
+  padding: 16px 20px 4px;
+  text-align: center;
+}
+.lead h1 { font-size: 20px; line-height: 1.45; margin: 0 0 8px; }
+.lead h1 em { font-style: normal; color: var(--blue); }
+.badges { display: flex; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.badges span {
+  background: var(--blue-soft); color: var(--blue-dark);
+  font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 99px;
+}
+
+.form-card { padding: 14px 20px 26px; scroll-margin-top: 8px; }
+.prog-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--subtext); margin-bottom: 6px; }
+.prog-label b { color: var(--blue-dark); }
+.bar { height: 8px; background: #e4ebf2; border-radius: 99px; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 0; background: var(--orange); transition: width .3s; }
+
+.step { display: none; padding-top: 18px; }
+.step.on { display: block; animation: fade .25s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.step h2 { font-size: 19px; margin: 0 0 4px; line-height: 1.4; }
+.sub { font-size: 12px; color: var(--subtext); margin: 0 0 14px; }
+
+.opts { display: grid; gap: 8px; }
+.opts.g2 { grid-template-columns: 1fr 1fr; }
+.opt {
+  border: 2px solid var(--line); border-radius: 10px; background: #fff; color: var(--text);
+  padding: 13px 10px; font-size: 14px; line-height: 1.35; text-align: center; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.opt.sel { border-color: var(--blue); background: var(--blue-soft); color: var(--blue-dark); font-weight: 700; }
+.opt:focus-visible { outline: 3px solid #9cc8ff; outline-offset: 1px; }
+.opts.list .opt { text-align: left; padding: 15px 14px; font-size: 15px; }
+
+.more-btn {
+  display: block; margin: 12px auto 0; background: none; border: none;
+  color: var(--blue); font-size: 13px; font-weight: 700; cursor: pointer; padding: 6px;
+}
+.hidden { display: none !important; }
+
+.field-label { display: block; font-size: 14px; font-weight: 700; margin: 16px 0 6px; }
+.field-label:first-of-type { margin-top: 4px; }
+.req, .opt-tag {
+  display: inline-block; font-size: 10px; color: #fff; padding: 1px 6px; border-radius: 3px;
+  margin-left: 6px; vertical-align: 2px;
+}
+.req { background: var(--danger); }
+.opt-tag { background: #94a3b8; }
+
+input[type=text], input[type=tel], input[type=email], select {
+  width: 100%; padding: 13px 12px; font-size: 16px; color: var(--text);
+  border: 2px solid var(--line); border-radius: 8px; background: #fff;
+}
+input:focus, select:focus { outline: none; border-color: var(--blue); }
+input.invalid { border-color: var(--danger); }
+input[readonly] { background: #f3f7fb; color: var(--subtext); }
+.hint { font-size: 12px; color: var(--subtext); margin-top: 4px; }
+.err { font-size: 12px; color: var(--danger); margin-top: 4px; min-height: 0; }
+
+.pref-groups { margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.pref-groups .g-label { font-size: 12px; font-weight: 700; color: var(--subtext); margin: 8px 0 4px; }
+.pref-groups .g-label:first-child { margin-top: 0; }
+.pref-groups .opts { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.pref-groups .opt { padding: 8px 4px; font-size: 13px; }
+
+.safe {
+  background: var(--blue-soft); border-radius: 10px; padding: 12px 14px;
+  font-size: 12.5px; line-height: 1.8; margin-top: 16px;
+}
+
+.nav { display: flex; gap: 10px; margin-top: 22px; }
+.btn { border: none; border-radius: 99px; font-size: 16px; font-weight: 700; padding: 16px; cursor: pointer; }
+.btn-next { flex: 1; background: var(--orange); color: #fff; box-shadow: 0 3px 0 var(--orange-dark); }
+.btn-next:disabled { background: #cbd5e1; box-shadow: none; cursor: default; }
+.btn-back { flex: 0 0 84px; background: #f1f5f9; color: var(--subtext); }
+
+.privacy { font-size: 12px; color: var(--subtext); text-align: center; margin-top: 12px; line-height: 1.7; }
+.privacy a { color: var(--blue); }
+
+#submitError {
+  display: none; background: #fef2f2; border: 1px solid #fecaca; color: var(--danger);
+  border-radius: 8px; padding: 10px 12px; font-size: 13px; margin-top: 14px;
+}
+
+#successMessage {
+  display: none; width: calc(100% - 24px); max-width: 560px; margin: 22px auto 32px;
+  background: #fff; border-radius: 16px; padding: 36px 22px; text-align: center;
+  box-shadow: 0 12px 34px rgba(0, 82, 204, .12);
+}
+.success-check {
+  width: 64px; height: 64px; border-radius: 50%; background: #16a34a; color: #fff;
+  font-size: 34px; line-height: 64px; margin: 0 auto 14px;
+}
+.success-title { font-size: 20px; margin: 0 0 12px; }
+.success-flow { display: inline-block; background: var(--blue-soft); color: var(--blue-dark); font-weight: 700; font-size: 13px; padding: 6px 14px; border-radius: 99px; margin-bottom: 12px; }
+.success-desc, .success-note { font-size: 14px; line-height: 1.8; margin: 0; }
+.success-note { color: var(--subtext); font-size: 12px; margin-top: 6px; }
+.urgent-box { margin-top: 22px; border: 2px solid var(--blue); border-radius: 12px; padding: 16px; }
+.urgent-title { font-weight: 700; color: var(--blue-dark); margin-bottom: 6px; }
+.urgent-desc { font-size: 13px; line-height: 1.7; margin: 0 0 12px; }
+.urgent-btn { display: block; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; font-size: 18px; padding: 13px; border-radius: 99px; }
+.urgent-time { font-size: 12px; color: var(--subtext); margin-top: 8px; }
+
+.site-footer { text-align: center; padding: 6px 12px 28px; font-size: 12px; }
+.footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin-bottom: 8px; }
+.footer-links a { color: var(--subtext); }
+.footer-copy { color: #94a3b8; }
+
+/* ===== 50〜60代・スマホ・スクロール少なめ調整 ===== */
+body { font-size: 16px; }
+.lp-shell { margin: 0 auto; width: 100%; border-radius: 0; box-shadow: none; min-height: 100vh; }
+.brand-bar { height: 40px; padding: 6px 16px; }
+.brand-logo-svg { width: 120px; }
+.hero-banner {
+  position: relative; display: flex; align-items: flex-end; justify-content: space-between;
+  height: 150px; padding: 0 0 0 18px; overflow: hidden;
+  background: linear-gradient(135deg, #0a5fd1 0%, #2b8cff 100%);
+}
+.hero-banner:after { content:""; position:absolute; right:-40px; top:-40px; width:200px; height:200px; border-radius:50%; background:rgba(255,255,255,.12); }
+.hero-copy { align-self: center; color: #fff; position: relative; z-index: 1; }
+.hero-kicker { margin: 0 0 4px; font-size: 13px; font-weight: 700; opacity: .9; }
+.hero-banner h1 { margin: 0 0 8px; font-size: 24px; line-height: 1.3; font-weight: 700; }
+.hero-banner h1 em { font-style: normal; color: #ffd54a; }
+.hero-banner .badges { justify-content: flex-start; }
+.hero-banner .badges span { background: #fff; color: #0054b8; font-size: 13px; }
+.hero-man { width: 140px; height: 148px; flex: 0 0 auto; position: relative; z-index: 1; }
+.form-card { padding: 12px 16px 120px; }
+.prog-label { font-size: 14px; }
+.bar { height: 10px; }
+.step { padding-top: 12px; }
+.step h2 { font-size: 21px; margin-bottom: 4px; }
+.sub { font-size: 14px; margin-bottom: 10px; }
+.opts { gap: 8px; }
+.opts.g3 { grid-template-columns: repeat(3, 1fr); }
+.opt { font-size: 16px; min-height: 54px; padding: 8px 6px; font-weight: 500; }
+.opts.list .opt { font-size: 17px; padding: 12px 14px; min-height: 52px; }
+.field-label { font-size: 16px; margin: 12px 0 5px; }
+.req, .opt-tag { font-size: 11px; }
+input[type=text], input[type=tel], input[type=email], select { font-size: 17px; padding: 12px; }
+.more-btn { font-size: 15px; margin-top: 8px; }
+.safe { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 13px; padding: 8px 12px; margin-top: 12px; line-height: 1.6; }
+.privacy { font-size: 12px; margin-top: 8px; }
+/* 次へ・戻るボタンは画面下に固定（スクロールしなくても押せる） */
+.step.on .nav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; margin: 0;
+  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+  background: rgba(255,255,255,.97); box-shadow: 0 -4px 16px rgba(0,40,100,.12);
+}
+.btn { font-size: 18px; padding: 15px; }
+.btn-back { flex: 0 0 90px; font-size: 16px; }
+.site-footer { padding-bottom: 110px; }
+@media (min-width: 600px) {
+  .lp-shell { max-width: 480px; margin: 16px auto; border-radius: 16px; min-height: 0; box-shadow: 0 12px 34px rgba(0,82,204,.12); }
+  .step.on .nav { max-width: 480px; margin: 0 auto; border-radius: 16px 16px 0 0; }
+}
+</style>
+</head>
+<body>
+<div class="lp-shell" id="lpShell">
+  <header class="hero">
+    <div class="brand-bar">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 205 40" width="205" height="40" class="brand-logo-svg" aria-label="クロスワーク">
+        <path d="M14.3522 0.550935H5.38155V4.85151C5.38155 9.0048 4.54706 12.5395 0.43428 16.3688L0.046875 16.7223L5.53058 24.2041L6.03722 23.7622C10.0904 20.1686 12.5938 16.1037 13.6667 11.3907H21.6539V13.6294C21.6539 20.3748 15.4847 28.7108 5.14312 30.9495L4.30865 31.1262L9.16652 39.4623L9.64337 39.315C22.7566 35.25 31.2206 25.2056 31.2206 13.7767V3.20198H14.3522V0.521484V0.550935Z"></path>
+        <path d="M37.5977 37.8122H67.6687V2.78906H37.5977V37.8122ZM58.7576 11.1546V29.5056H46.5087V11.1546H58.7576Z"></path>
+        <path d="M103.106 10.9484L103.196 10.8011V2.78906H75.1213V11.1546H92.2281C88.6518 17.4581 81.7674 26.0298 73.81 35.8681L72.2305 37.8122H83.4661L83.6449 37.5766C86.1484 34.4248 88.6518 31.2141 91.0956 28.0034L96.5495 37.8122H107.07L96.7581 20.2859C99.4702 16.4566 101.497 13.4816 103.076 10.9484H103.106Z"></path>
+        <path d="M109.901 20.7279H118.752V10.7423H132.193V15.8088C132.193 20.7574 128.498 27.2966 120.332 29.9476L119.736 30.1244L122.537 38.5488L123.133 38.3131C134.339 33.9831 141.313 25.4114 141.313 15.8971V2.75977H109.871V20.6984L109.901 20.7279Z"></path>
+        <path d="M169.654 16.0742H146.199V24.4397H169.654V16.0742Z"></path>
+        <path d="M187.327 3.26042V0.609375H178.416V4.88049C178.416 8.97487 177.581 12.5096 173.528 16.2799L173.141 16.6334L178.595 24.0563L179.101 23.6145C183.125 20.0503 185.598 16.0443 186.671 11.3313H194.569V13.5405C194.569 20.227 188.459 28.4747 178.207 30.7134L177.373 30.8901L182.171 39.1672L182.648 39.0199C195.642 34.9845 204.046 25.0578 204.046 13.7173V3.23095H187.327V3.26042Z"></path>
+      </svg>
+    </div>
+<div class="hero-banner" id="leadBox">
+      <div class="hero-copy">
+        <p class="hero-kicker">現場職専門の転職サービス</p>
+        <h1>あなたの<em>経験</em>を<br>活かせる職場へ</h1>
+        <div class="badges"><span>完全無料</span><span>約1分</span></div>
+      </div>
+      <svg class="hero-man" viewBox="0 0 160 170" aria-hidden="true">
+  <ellipse cx="80" cy="166" rx="62" ry="6" fill="#0b3d7a" opacity=".25"/>
+  <path d="M18 170 C20 128 44 112 80 110 C116 112 140 128 142 170 Z" fill="#1f3b63"/>
+  <path d="M62 112 L80 140 L98 112 Z" fill="#e8eef6"/>
+  <path d="M71 116 L80 140 L89 116 L80 122 Z" fill="#c2410c"/>
+  <rect x="34" y="138" width="22" height="6" rx="2" fill="#f5b400"/>
+  <rect x="104" y="138" width="22" height="6" rx="2" fill="#f5b400"/>
+  <rect x="70" y="92" width="20" height="22" rx="6" fill="#e0a982"/>
+  <ellipse cx="80" cy="70" rx="27" ry="31" fill="#f0bf98"/>
+  <ellipse cx="52" cy="72" rx="5" ry="8" fill="#e8b089"/>
+  <ellipse cx="108" cy="72" rx="5" ry="8" fill="#e8b089"/>
+  <path d="M53 62 C53 52 56 48 60 47 L60 66 Z M107 62 C107 52 104 48 100 47 L100 66 Z" fill="#8d8f94"/>
+  <path d="M66 66 q5 -3 10 0" stroke="#4a3426" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M84 66 q5 -3 10 0" stroke="#4a3426" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+  <path d="M65 60 q6 -3 12 -1 M83 59 q6 -2 12 1" stroke="#6b6e74" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+  <path d="M68 78 q2 2 5 2 M87 78 q3 0 5 -2" stroke="#d9946b" stroke-width="1.5" fill="none"/>
+  <path d="M70 84 q10 9 20 0" stroke="#7a3b2a" stroke-width="2.6" fill="#fff" stroke-linejoin="round"/>
+  <path d="M76 71 q4 6 0 9" stroke="#d9946b" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  <path d="M46 52 C46 26 62 16 80 16 C98 16 114 26 114 52 Z" fill="#ffffff"/>
+  <path d="M74 17 h12 v35 h-12 Z" fill="#e6edf5"/>
+  <rect x="40" y="49" width="80" height="8" rx="4" fill="#f3f6fa"/>
+  <path d="M46 52 C46 26 62 16 80 16 C98 16 114 26 114 52" stroke="#c9d6e4" stroke-width="1.5" fill="none"/>
+  <rect x="73" y="30" width="14" height="9" rx="2" fill="#0877f9"/>
+</svg>
+    </div>
+  </header>
+
+  <main class="form-card" id="formCard">
+    <div class="prog-label"><span><b id="progStep">STEP 1</b> / 6</span><span id="progRemain">あと約1分</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+
+    <!-- STEP 1 重視したいポイント -->
+    <section class="step" data-step="1">
+      <h2>転職で重視したいポイントは？</h2>
+      <p class="sub">複数選べます</p>
+      <div class="opts g2" data-group="conditions" data-multi>
+        <button type="button" class="opt" data-value="残業少なめ">残業少なめ</button>
+        <button type="button" class="opt" data-value="土日祝休み">土日祝休み</button>
+        <button type="button" class="opt" data-value="今より給与・年収を上げたい">今より給与・<br>年収を上げたい</button>
+        <button type="button" class="opt" data-value="人間関係が良い職場">人間関係が<br>良い職場</button>
+        <button type="button" class="opt" data-value="未経験・ブランク歓迎">未経験・<br>ブランク歓迎</button>
+        <button type="button" class="opt" data-value="転勤なし / 地元で働きたい">転勤なし /<br>地元で働きたい</button>
+        <button type="button" class="opt" data-value="その他・福利厚生重視">その他・<br>福利厚生重視</button>
+      </div>
+      <div class="nav"><button type="button" class="btn btn-next" data-next disabled>次へ</button></div>
+    </section>
+
+    <!-- STEP 2 経験 -->
+    <section class="step" data-step="2">
+      <h2>これまでのご経験は？</h2>
+      <p class="sub">1つ選ぶと次に進みます</p>
+      <div class="opts list" data-group="experience" data-auto>
+        <button type="button" class="opt" data-value="施工管理経験がある">施工管理経験がある</button>
+        <button type="button" class="opt" data-value="設計経験がある">設計経験がある</button>
+        <button type="button" class="opt" data-value="工事作業経験がある">工事作業経験がある</button>
+        <button type="button" class="opt" data-value="設備管理経験がある">設備管理経験がある</button>
+        <button type="button" class="opt" data-value="いずれの経験もない">いずれの経験もない</button>
+        <button type="button" class="opt" data-value="その他">その他</button>
+      </div>
+      <div class="nav"><button type="button" class="btn btn-back" data-back>戻る</button></div>
+    </section>
+
+    <!-- STEP 3 保有資格 -->
+    <section class="step" data-step="3">
+      <h2>お持ちの資格は？</h2>
+      <p class="sub" id="qualSub">複数選べます</p>
+      <div class="opts g2" data-group="qualifications" data-multi id="qualTop"></div>
+      <button type="button" class="more-btn" id="qualMoreBtn">＋ その他の資格を表示</button>
+      <div class="opts g2 hidden" data-group="qualifications" data-multi id="qualMore" style="margin-top:8px"></div>
+      <div class="nav">
+        <button type="button" class="btn btn-back" data-back>戻る</button>
+        <button type="button" class="btn btn-next" data-next disabled>次へ</button>
+      </div>
+    </section>
+
+    <!-- STEP 4 時期・雇用形態 -->
+    <section class="step" data-step="4">
+      <h2>転職の時期と働き方</h2>
+      <span class="field-label">ご希望の転職時期<span class="req">必須</span></span>
+      <div class="opts g3" data-group="timing">
+        <button type="button" class="opt" data-value="すぐにでも">すぐにでも</button>
+        <button type="button" class="opt" data-value="1ヶ月以内">1ヶ月以内</button>
+        <button type="button" class="opt" data-value="3ヶ月以内">3ヶ月以内</button>
+        <button type="button" class="opt" data-value="半年以内">半年以内</button>
+        <button type="button" class="opt" data-value="1年以内">1年以内</button>
+        <button type="button" class="opt" data-value="未定">未定</button>
+      </div>
+      <span class="field-label">ご希望の雇用形態<span class="req">必須</span></span>
+      <div class="opts g2" data-group="employmentType">
+        <button type="button" class="opt" data-value="正社員">正社員</button>
+        <button type="button" class="opt" data-value="業務委託">業務委託</button>
+        <button type="button" class="opt" data-value="アルバイト">アルバイト</button>
+        <button type="button" class="opt" data-value="その他">その他</button>
+      </div>
+      <div class="nav">
+        <button type="button" class="btn btn-back" data-back>戻る</button>
+        <button type="button" class="btn btn-next" data-next disabled>次へ</button>
+      </div>
+    </section>
+
+    <!-- STEP 5 お住まい・年齢 -->
+    <section class="step" data-step="5">
+      <h2>お住まいとご年齢</h2>
+      <label class="field-label" for="pref_home">お住まい（都道府県）<span class="req">必須</span></label>
+      <select id="pref_home"><option value="">都道府県を選択してください</option></select>
+
+      <label class="field-label" for="desiredLocation">希望勤務地<span class="req">必須</span></label>
+      <input type="text" id="desiredLocation" placeholder="お住まいから自動反映" readonly>
+      <button type="button" class="more-btn" id="prefWorkBtn" style="margin-left:0">＋ お住まい以外の都道府県も希望する（任意）</button>
+      <div class="pref-groups hidden" id="prefWorkBox"></div>
+
+      <label class="field-label" for="age">ご年齢<span class="req">必須</span></label>
+      <select id="age"><option value="">選択してください</option></select>
+
+      <div class="nav">
+        <button type="button" class="btn btn-back" data-back>戻る</button>
+        <button type="button" class="btn btn-next" data-next disabled>次へ</button>
+      </div>
+    </section>
+
+    <!-- STEP 6 連絡先 -->
+    <section class="step" data-step="6">
+      <h2>最後に連絡先を入力</h2>
+      
+
+      <label class="field-label" for="name">お名前（フルネーム）<span class="req">必須</span></label>
+      <input type="text" id="name" autocomplete="name" placeholder="例：山田 太郎" maxlength="50">
+      <div class="err" id="name-error"></div>
+
+      <label class="field-label" for="phone">電話番号<span class="req">必須</span></label>
+      <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="例：09012345678（ハイフン可）" maxlength="18">
+      
+      <div class="err" id="phone-error"></div>
+
+      <label class="field-label" for="email">メールアドレス<span class="opt-tag">任意</span></label>
+      <input type="email" id="email" autocomplete="email" placeholder="例：sample@example.com">
+
+      <div class="safe"><span>🔒 求人紹介のみに使用</span><span>📞 無理な勧誘なし</span><span>⏰ 連絡は平日10〜19時</span></div>
+
+      <div id="submitError"></div>
+
+      <div class="nav">
+        <button type="button" class="btn btn-back" data-back>戻る</button>
+        <button type="button" class="btn btn-next" id="submitBtn" disabled>無料で求人を受け取る</button>
+      </div>
+      <p class="privacy">
+        送信すると<a href="https://www.xmile.co.jp/policy/01" target="_blank" rel="noopener">個人情報保護方針</a>に同意したものとみなします
+      </p>
+    </section>
+  </main>
+</div>
+
+<div id="successMessage">
+  <div class="success-check">✓</div>
+  <h2 class="success-title">ご回答の受付が完了しました！</h2>
+  <div class="success-flow">今後の流れ：担当者からご連絡</div>
+  <p class="success-desc">内容を確認のうえ、担当者よりご連絡させていただきます。</p>
+  <p class="success-note">※ご連絡までに少しお時間をいただく場合がございます。</p>
+  <div class="urgent-box">
+    <div class="urgent-title">お急ぎの方はこちら</div>
+    <p class="urgent-desc">お電話でのお問い合わせも受け付けております。<br>お急ぎの方は下記番号までご連絡ください。</p>
+    <a href="tel:050-1780-3205" class="urgent-btn">☎&nbsp; 050-1780-3205</a>
+    <div class="urgent-time">受付時間 10:00〜19:00（平日）</div>
+  </div>
+</div>
+
+<footer class="site-footer" id="mainFooter">
+  <div class="footer-links">
+    <a href="https://www.xmile.co.jp/policy/01" target="_blank" rel="noopener">個人情報保護方針</a>
+    <a href="https://www.xmile.co.jp/company" target="_blank" rel="noopener">運営会社情報</a>
+    <a href="https://www.xmile.co.jp/rule" target="_blank" rel="noopener">利用規約</a>
+    <a href="https://x-work.jp/posting-policy" target="_blank" rel="noopener">掲載規定</a>
+  </div>
+  <div class="footer-copy">&copy; X Mile Inc. All rights reserved.</div>
+</footer>
+
+<iframe name="gasSubmitFrame" id="gasSubmitFrame" style="display:none;"></iframe>
+
+<script>
+// ===== 設定（pixel.html と同じ送信先） =====
+var gasUrl = 'https://script.google.com/macros/s/AKfycbzMPySZGtu9Ucil8SEvXxC6HKiuBpILFzOS-Fe5WCaQsZtLENxvgKJfc_FktgC_1s4G/exec';
+var FORM_VARIANT = 'B';
+var TOTAL_STEPS = 6;
+
+var prefGroups = [
+  { label: "北海道・東北", items: ["北海道","青森県","岩手県","宮城県","秋田県","山形県","福島県"] },
+  { label: "関東", items: ["茨城県","栃木県","群馬県","埼玉県","千葉県","東京都","神奈川県"] },
+  { label: "甲信越・北陸", items: ["新潟県","富山県","石川県","福井県","山梨県","長野県"] },
+  { label: "東海", items: ["岐阜県","静岡県","愛知県","三重県"] },
+  { label: "関西", items: ["滋賀県","京都府","大阪府","兵庫県","奈良県","和歌山県"] },
+  { label: "中国", items: ["鳥取県","島根県","岡山県","広島県","山口県"] },
+  { label: "四国", items: ["徳島県","香川県","愛媛県","高知県"] },
+  { label: "九州・沖縄", items: ["福岡県","佐賀県","長崎県","熊本県","大分県","宮崎県","鹿児島県","沖縄県"] }
+];
+
+// 資格の値は pixel.html と同一（スプレッドシートの集計がそろうように）
+var ALL_QUALIFICATIONS = [
+  "1級建築施工管理技士","2級建築施工管理技士","1級建築施工管理技士補","2級建築施工管理技士補",
+  "1級土木施工管理技士","2級土木施工管理技士","1級土木施工管理技士補","2級土木施工管理技士補",
+  "1級管工事施工管理技士","2級管工事施工管理技士","1級管工事施工管理技士補","2級管工事施工管理技士補",
+  "1級電気工事施工管理技士","2級電気工事施工管理技士","1級電気工事施工管理技士補","2級電気工事施工管理技士補",
+  "1級建築士","2級建築士","1級造園施工管理技士","2級造園施工管理技士",
+  "1級電気通信工事施工管理技士","2級電気通信工事施工管理技士",
+  "第一種電気主任技術者","第二種電気主任技術者","第三種電気主任技術者",
+  "第一種電気工事士","第二種電気工事士","技術士","技術士補","RCCM","測量士","測量士補",
+  "運転免許","大型免許","中型免許","その他"
+];
+var NO_QUALIFICATION = "資格無し";
+
+// 経験ごとに最初に見せる資格（よく選ばれそうなもの。実績に合わせて調整可）
+var QUAL_BY_EXPERIENCE = {
+  "施工管理経験がある": ["1級建築施工管理技士","2級建築施工管理技士","1級土木施工管理技士","2級土木施工管理技士","1級電気工事施工管理技士","1級管工事施工管理技士"],
+  "設計経験がある": ["1級建築士","2級建築士","技術士","RCCM","測量士","1級建築施工管理技士"],
+  "工事作業経験がある": ["第一種電気工事士","第二種電気工事士","2級建築施工管理技士","2級土木施工管理技士","大型免許","中型免許"],
+  "設備管理経験がある": ["第三種電気主任技術者","第二種電気工事士","第一種電気工事士","2級管工事施工管理技士","2級電気工事施工管理技士","運転免許"],
+  "いずれの経験もない": ["運転免許","第二種電気工事士","中型免許","大型免許"],
+  "その他": ["運転免許","第二種電気工事士","中型免許","大型免許"]
+};
+
+// ===== 回答の保持（端末には保存しない） =====
+var answers = {
+  conditions: [], experience: '', qualifications: [],
+  timing: '', employmentType: '', pref_work: []
+};
+var currentStep = 1;
+var qualBuiltFor = null;
+
+// ===== 送信状態（pixel.html と同じ仕組み） =====
+var currentRequestId = '';
+var submitTimeoutId = null;
+var statusPollTimer = null;
+var statusScript = null;
+var activeHiddenForm = null;
+var submitFinished = false;
+var metaFormStarted = false;
+var metaLeadFired = false;
+var stepsTracked = {};
+
+document.addEventListener('DOMContentLoaded', function() {
+  initAgeOptions();
+  initPrefOptions();
+  bindEvents();
+  route();
+});
+
+// ===== Meta Pixel（入力内容は送らない） =====
+function fireFormStartOnce() {
+  if (metaFormStarted) return;
+  metaFormStarted = true;
+  if (typeof fbq === 'function') fbq('trackCustom', 'FormStart');
+}
+function fireStepView(step) {
+  if (stepsTracked[step]) return;
+  stepsTracked[step] = true;
+  if (typeof fbq === 'function') fbq('trackCustom', 'FormStep', { step: step, form_variant: FORM_VARIANT });
+}
+function fireMetaFormSubmit(transactionId) {
+  if (typeof fbq !== 'function') return;
+  fbq('trackCustom', 'FormSubmit', {}, { eventID: String(transactionId || '') });
+}
+function fireMetaLead(transactionId) {
+  if (metaLeadFired) return;
+  metaLeadFired = true;
+  if (typeof fbq !== 'function') return;
+  fbq('track', 'Lead', {}, { eventID: String(transactionId || '') });
+}
+
+// ===== 初期化 =====
+function initAgeOptions() {
+  var ageSelect = document.getElementById('age');
+  for (var age = 15; age <= 80; age++) {
+    ageSelect.appendChild(new Option(age + '歳', String(age)));
+  }
+}
+function initPrefOptions() {
+  var prefHome = document.getElementById('pref_home');
+  prefGroups.forEach(function(group) {
+    var og = document.createElement('optgroup');
+    og.label = group.label;
+    group.items.forEach(function(p) { og.appendChild(new Option(p, p)); });
+    prefHome.appendChild(og);
+  });
+  buildPrefWork('');
+}
+function buildPrefWork(homePref) {
+  var box = document.getElementById('prefWorkBox');
+  answers.pref_work = answers.pref_work.filter(function(p) { return p !== homePref; });
+  var html = '';
+  prefGroups.forEach(function(group) {
+    var items = group.items.filter(function(p) { return p !== homePref; });
+    if (!items.length) return;
+    html += '<div class="g-label">' + group.label + '</div><div class="opts" data-group="pref_work" data-multi>';
+    items.forEach(function(p) {
+      var sel = answers.pref_work.indexOf(p) !== -1 ? ' sel' : '';
+      html += '<button type="button" class="opt' + sel + '" data-value="' + p + '">' + p + '</button>';
+    });
+    html += '</div>';
+  });
+  box.innerHTML = html;
+}
+function buildQualifications() {
+  if (qualBuiltFor === answers.experience) return;
+  qualBuiltFor = answers.experience;
+  var top = QUAL_BY_EXPERIENCE[answers.experience] || QUAL_BY_EXPERIENCE["その他"];
+  var rest = ALL_QUALIFICATIONS.filter(function(q) { return top.indexOf(q) === -1; });
+  var mk = function(q, extra) {
+    var sel = answers.qualifications.indexOf(q) !== -1 ? ' sel' : '';
+    return '<button type="button" class="opt' + sel + '"' + (extra || '') + ' data-value="' + q + '">' + q + '</button>';
+  };
+  document.getElementById('qualTop').innerHTML =
+    top.map(function(q) { return mk(q); }).join('') + mk(NO_QUALIFICATION, ' data-none');
+  document.getElementById('qualMore').innerHTML = rest.map(function(q) { return mk(q); }).join('');
+  document.getElementById('qualSub').textContent =
+    '「' + answers.experience + '」方によく選ばれる資格です（複数選択可）';
+  // 「その他の資格」で選んだものがあれば開いたままにする
+  var hasRestSelected = answers.qualifications.some(function(q) { return rest.indexOf(q) !== -1; });
+  document.getElementById('qualMore').classList.toggle('hidden', !hasRestSelected);
+  document.getElementById('qualMoreBtn').classList.toggle('hidden', hasRestSelected);
+}
+
+// ===== ステップ切り替え（URLの#で状態を持つ） =====
+function maxReachableStep() {
+  if (!answers.conditions.length) return 1;
+  if (!answers.experience) return 2;
+  if (!answers.qualifications.length) return 3;
+  if (!answers.timing || !answers.employmentType) return 4;
+  if (!step5Valid()) return 5;
+  return 6;
+}
+function route() {
+  var m = /^#step(\d)$/.exec(location.hash);
+  var n = m ? parseInt(m[1], 10) : 1;
+  if (n < 1 || n > TOTAL_STEPS) n = 1;
+  n = Math.min(n, maxReachableStep());
+  showStep(n);
+}
+function goStep(n) {
+  if (('#step' + n) === location.hash) { showStep(n); return; }
+  location.hash = 'step' + n;
+}
+function showStep(n) {
+  currentStep = n;
+  if (n === 3) buildQualifications();
+  document.querySelectorAll('.step').forEach(function(s) {
+    s.classList.toggle('on', s.getAttribute('data-step') === String(n));
+  });
+  document.getElementById('progStep').textContent = 'STEP ' + n;
+  document.getElementById('progBar').style.width = Math.round((n - 1) / TOTAL_STEPS * 100 + 4) + '%';
+  document.getElementById('progRemain').textContent =
+    n === TOTAL_STEPS ? 'これで最後です' : 'あと約' + Math.max(10, (TOTAL_STEPS - n + 1) * 10) + '秒';
+  document.getElementById('leadBox').style.display = n === 1 ? '' : 'none';
+  updateNextButtons();
+  if (n > 1) {
+    fireStepView(n);
+    window.scrollTo(0, 0);
+  }
+}
+window.addEventListener('hashchange', route);
+
+// ===== 入力チェック =====
+function step5Valid() {
+  return !!(document.getElementById('pref_home').value &&
+            document.getElementById('desiredLocation').value &&
+            document.getElementById('age').value);
+}
+function step6Valid() {
+  return document.getElementById('name').value.trim().length > 0 &&
+         getPhoneValidationMessage(document.getElementById('phone').value) === '';
+}
+function stepValid(n) {
+  if (n === 1) return answers.conditions.length > 0;
+  if (n === 3) return answers.qualifications.length > 0;
+  if (n === 4) return !!(answers.timing && answers.employmentType);
+  if (n === 5) return step5Valid();
+  if (n === 6) return step6Valid();
+  return true;
+}
+function updateNextButtons() {
+  var sec = document.querySelector('.step[data-step="' + currentStep + '"]');
+  if (!sec) return;
+  var btn = sec.querySelector('[data-next]') || sec.querySelector('#submitBtn');
+  if (btn && !btn.classList.contains('sending')) btn.disabled = !stepValid(currentStep);
+}
+
+// ===== イベント =====
+function bindEvents() {
+  document.addEventListener('click', function(e) {
+    var opt = e.target.closest('.opt');
+    if (opt) { onOptionClick(opt); return; }
+    if (e.target.closest('[data-back]')) { history.back(); return; }
+    if (e.target.closest('[data-next]')) {
+      if (stepValid(currentStep)) goStep(currentStep + 1);
+      return;
+    }
+  });
+  document.getElementById('qualMoreBtn').addEventListener('click', function() {
+    document.getElementById('qualMore').classList.remove('hidden');
+    this.classList.add('hidden');
+  });
+  document.getElementById('prefWorkBtn').addEventListener('click', function() {
+    document.getElementById('prefWorkBox').classList.remove('hidden');
+    this.classList.add('hidden');
+  });
+  document.getElementById('pref_home').addEventListener('change', function() {
+    fireFormStartOnce();
+    document.getElementById('desiredLocation').value = this.value;
+    buildPrefWork(this.value);
+    updateNextButtons();
+  });
+  document.getElementById('age').addEventListener('change', function() { fireFormStartOnce(); updateNextButtons(); });
+
+  var nameEl = document.getElementById('name');
+  nameEl.addEventListener('input', function() {
+    fireFormStartOnce();
+    document.getElementById('name-error').textContent = '';
+    nameEl.classList.remove('invalid');
+    updateNextButtons();
+  });
+  nameEl.addEventListener('blur', function() {
+    var bad = nameEl.value.trim().length === 0 && nameEl.value.length > 0;
+    document.getElementById('name-error').textContent = bad ? '※名前（フルネーム）を入力してください' : '';
+    nameEl.classList.toggle('invalid', bad);
+  });
+
+  var phoneEl = document.getElementById('phone');
+  phoneEl.addEventListener('input', function() {
+    fireFormStartOnce();
+    if (normalizePhoneNumber(phoneEl.value).length >= 10) showPhoneError();
+    else clearPhoneError();
+    updateNextButtons();
+  });
+  phoneEl.addEventListener('blur', function() { if (phoneEl.value.trim()) showPhoneError(); });
+  document.getElementById('email').addEventListener('input', fireFormStartOnce);
+
+  document.getElementById('submitBtn').addEventListener('click', handleFormSubmit);
+}
+function onOptionClick(opt) {
+  fireFormStartOnce();
+  var groupEl = opt.parentElement;
+  var group = groupEl.getAttribute('data-group');
+  var value = opt.getAttribute('data-value');
+  if (groupEl.hasAttribute('data-multi')) {
+    var list = answers[group];
+    if (group === 'qualifications') {
+      var isNone = opt.hasAttribute('data-none');
+      if (isNone) {
+        answers.qualifications = opt.classList.contains('sel') ? [] : [NO_QUALIFICATION];
+      } else {
+        list = list.filter(function(q) { return q !== NO_QUALIFICATION; });
+        var i = list.indexOf(value);
+        if (i === -1) list.push(value); else list.splice(i, 1);
+        answers.qualifications = list;
+      }
+      document.querySelectorAll('[data-group="qualifications"] .opt').forEach(function(b) {
+        b.classList.toggle('sel', answers.qualifications.indexOf(b.getAttribute('data-value')) !== -1);
+      });
+    } else {
+      var j = list.indexOf(value);
+      if (j === -1) list.push(value); else list.splice(j, 1);
+      opt.classList.toggle('sel');
+    }
+  } else {
+    answers[group] = value;
+    groupEl.querySelectorAll('.opt').forEach(function(b) { b.classList.toggle('sel', b === opt); });
+    if (groupEl.hasAttribute('data-auto')) {
+      setTimeout(function() { goStep(currentStep + 1); }, 220);
+    }
+  }
+  updateNextButtons();
+}
+
+// ===== 電話番号チェック（pixel.html と同一ロジック） =====
+function normalizePhoneNumber(value) {
+  var raw = String(value || '').trim();
+  raw = raw.replace(/[０-９]/g, function(char) {
+    return String.fromCharCode(char.charCodeAt(0) - 0xFEE0);
+  });
+  var compact = raw.replace(/[\s\-‐‑‒–—―ー()（）]/g, '');
+  if (/^\+81\d+$/.test(compact)) compact = '0' + compact.slice(3);
+  return compact.replace(/[^\d]/g, '');
+}
+function hasOnlyAllowedPhoneCharacters(value) {
+  var raw = String(value || '').trim();
+  return /^[+＋]?[0-9０-９\s\-‐‑‒–—―ー()（）]+$/.test(raw);
+}
+function isRepeatedPattern(value) {
+  if (!value || value.length < 6) return false;
+  if (/^(\d)\1+$/.test(value)) return true;
+  for (var size = 1; size <= Math.floor(value.length / 2); size++) {
+    if (value.length % size !== 0) continue;
+    var unit = value.slice(0, size);
+    if (unit.repeat(value.length / size) === value) return true;
+  }
+  return false;
+}
+function isSimpleSequence(value) {
+  if (!value || value.length < 6) return false;
+  var ascending = '012345678901234567890123456789';
+  var descending = '987654321098765432109876543210';
+  return ascending.indexOf(value) !== -1 || descending.indexOf(value) !== -1;
+}
+function getPhoneValidationMessage(value) {
+  var raw = String(value || '').trim();
+  if (!raw) return '※電話番号を入力してください';
+  if (!hasOnlyAllowedPhoneCharacters(raw)) return '※電話番号には数字・ハイフン・括弧のみ使用できます';
+  var phone = normalizePhoneNumber(raw);
+  if (phone.length < 10 || phone.length > 11) return '※電話番号は10桁または11桁で入力してください';
+  if (phone.charAt(0) !== '0') return '※日本国内の電話番号は0から始まる番号を入力してください';
+  if (/^00/.test(phone) || /^010/.test(phone)) return '※日本国内で連絡可能な電話番号を入力してください';
+  if (phone.length === 11 && !/^(050|060|070|080|090)\d{8}$/.test(phone)) {
+    return '※11桁の電話番号は050・060・070・080・090から始まる番号を入力してください';
+  }
+  if (phone.length === 10) {
+    if (!/^0[1-9]\d{8}$/.test(phone)) return '※正しい10桁の電話番号を入力してください';
+    if (/^(050|060|070|080|090)/.test(phone)) return '※携帯・IP電話番号は11桁で入力してください';
+  }
+  if (isRepeatedPattern(phone) || isSimpleSequence(phone)) return '※実際に連絡可能な電話番号を入力してください';
+  var subscriberPart = phone.length === 11 ? phone.slice(3) : phone.slice(-7);
+  if (isRepeatedPattern(subscriberPart) || isSimpleSequence(subscriberPart)) {
+    return '※実際に連絡可能な電話番号を入力してください';
+  }
+  return '';
+}
+function showPhoneError() {
+  var el = document.getElementById('phone');
+  var msg = getPhoneValidationMessage(el.value);
+  document.getElementById('phone-error').textContent = msg;
+  el.classList.toggle('invalid', !!msg);
+  return !msg;
+}
+function clearPhoneError() {
+  document.getElementById('phone-error').textContent = '';
+  document.getElementById('phone').classList.remove('invalid');
+}
+
+// 流入判別用URLパラメータ（pixel.html と同じ。端末保存なし）
+function getTrackingParams() {
+  var params = new URLSearchParams(window.location.search);
+  return {
+    utm_source: params.get('utm_source') || 'Meta広告',
+    utm_medium: params.get('utm_medium') || '',
+    utm_campaign: params.get('utm_campaign') || '',
+    utm_content: params.get('utm_content') || '',
+    utm_placement: params.get('utm_placement') || '',
+    referrer: document.referrer || ''
+  };
+}
+
+// ===== 送信（pixel.html と同じ：隠しフォーム → GAS → request_id で結果確認） =====
+function handleFormSubmit() {
+  var submitError = document.getElementById('submitError');
+  submitError.style.display = 'none';
+  submitError.textContent = '';
+
+  var nameEl = document.getElementById('name');
+  if (!nameEl.value.trim()) {
+    document.getElementById('name-error').textContent = '※名前（フルネーム）を入力してください';
+    nameEl.classList.add('invalid');
+    nameEl.focus();
+    return;
+  }
+  if (!showPhoneError()) { document.getElementById('phone').focus(); return; }
+  for (var s = 1; s <= 5; s++) {
+    if (!stepValid(s)) { goStep(s); return; }
+  }
+
+  var phoneEl = document.getElementById('phone');
+  var phone = normalizePhoneNumber(phoneEl.value);
+  phoneEl.value = phone;
+
+  var tracking = getTrackingParams();
+  currentRequestId = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+
+  var payload = {
+    request_id: currentRequestId,
+    conditions: answers.conditions.join('、'),
+    qualifications: answers.qualifications.join('、'),
+    experience: answers.experience,
+    timing: answers.timing,
+    employmentType: answers.employmentType,
+    name: nameEl.value.trim(),
+    age: document.getElementById('age').value,
+    phone: phone,
+    email: document.getElementById('email').value.trim(),
+    pref_home: document.getElementById('pref_home').value,
+    desiredLocation: document.getElementById('desiredLocation').value,
+    pref_work: answers.pref_work.join('、'),
+    // 送信ボタンの押下を個人情報保護方針への同意として記録
+    privacyConsent: '同意する',
+    utm_source: tracking.utm_source,
+    utm_medium: tracking.utm_medium,
+    utm_campaign: tracking.utm_campaign,
+    utm_content: tracking.utm_content,
+    utm_placement: tracking.utm_placement,
+    referrer: tracking.referrer,
+    // A/B判別用（GAS側で列を用意していない場合は無視されます）
+    form_variant: FORM_VARIANT
+  };
+
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.classList.add('sending');
+  btn.textContent = '送信中...';
+
+  fireMetaFormSubmit(currentRequestId);
+
+  var hiddenForm = document.createElement('form');
+  hiddenForm.method = 'POST';
+  hiddenForm.action = gasUrl;
+  hiddenForm.target = 'gasSubmitFrame';
+  hiddenForm.style.display = 'none';
+  Object.keys(payload).forEach(function(key) {
+    var input = document.createElement('input');
+    input.type = 'hidden';
+    input.name = key;
+    input.value = payload[key];
+    hiddenForm.appendChild(input);
+  });
+  document.body.appendChild(hiddenForm);
+  activeHiddenForm = hiddenForm;
+  submitFinished = false;
+  hiddenForm.submit();
+
+  scheduleStatusCheck(600);
+  submitTimeoutId = window.setTimeout(function() {
+    if (submitFinished) return;
+    submitFinished = true;
+    cleanupSubmission();
+    showSubmitError('通信に時間がかかっています。恐れ入りますが、通信環境をご確認のうえ再度お試しください。');
+  }, 20000);
+}
+function cleanupSubmission() {
+  if (submitTimeoutId) { clearTimeout(submitTimeoutId); submitTimeoutId = null; }
+  if (statusPollTimer) { clearTimeout(statusPollTimer); statusPollTimer = null; }
+  if (statusScript && statusScript.parentNode) statusScript.remove();
+  statusScript = null;
+  if (activeHiddenForm && activeHiddenForm.parentNode) activeHiddenForm.remove();
+  activeHiddenForm = null;
+}
+function restoreSubmitButton() {
+  var btn = document.getElementById('submitBtn');
+  btn.classList.remove('sending');
+  btn.textContent = '無料で求人を受け取る';
+  btn.disabled = !step6Valid();
+}
+function showSubmitError(message) {
+  var submitError = document.getElementById('submitError');
+  restoreSubmitButton();
+  submitError.textContent = message || '送信に失敗しました。恐れ入りますが、時間をおいて再度お試しください。';
+  submitError.style.display = 'block';
+  submitError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function scheduleStatusCheck(delay) {
+  if (submitFinished) return;
+  statusPollTimer = window.setTimeout(checkSubmitStatus, delay || 700);
+}
+function checkSubmitStatus() {
+  if (submitFinished) return;
+  if (statusScript && statusScript.parentNode) statusScript.remove();
+  statusScript = document.createElement('script');
+  statusScript.src = gasUrl +
+    '?mode=status' +
+    '&request_id=' + encodeURIComponent(currentRequestId) +
+    '&callback=lpSubmitStatusCallback' +
+    '&_=' + Date.now();
+  statusScript.onerror = function() { scheduleStatusCheck(800); };
+  document.body.appendChild(statusScript);
+}
+window.lpSubmitStatusCallback = function(data) {
+  if (submitFinished) return;
+  if (!data || data.requestId !== currentRequestId) { scheduleStatusCheck(700); return; }
+  if (data.status === 'pending') { scheduleStatusCheck(700); return; }
+  submitFinished = true;
+  var resultStatus = data.status;
+  var resultMessage = data.message;
+  cleanupSubmission();
+  if (resultStatus === 'success') {
+    fireMetaLead(currentRequestId);
+    showSuccess();
+    return;
+  }
+  if (resultStatus === 'duplicate') {
+    showSubmitError(resultMessage || 'すでに同じ電話番号で回答を受け付けています。');
+    return;
+  }
+  showSubmitError(resultMessage || '送信に失敗しました。恐れ入りますが、時間をおいて再度お試しください。');
+};
+function showSuccess() {
+  document.getElementById('lpShell').style.display = 'none';
+  document.getElementById('successMessage').style.display = 'block';
+  window.removeEventListener('hashchange', route);
+  history.replaceState(null, '', location.pathname + location.search);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
